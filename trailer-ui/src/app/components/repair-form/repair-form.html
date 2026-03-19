@@ -1,0 +1,78 @@
+<div class="card">
+  <h2>New Repair / Maintenance Record</h2>
+
+  <div *ngIf="success" class="alert success">Record saved! Redirecting...</div>
+  <div *ngIf="error" class="alert error">{{ error }}</div>
+
+  <form (ngSubmit)="submit()">
+    <div class="grid">
+      <div class="field">
+        <label>Trailer # *</label>
+        <input [(ngModel)]="record.trailer_number" name="trailer_number" required />
+      </div>
+      <div class="field">
+        <label>Trailer Location *</label>
+        <input [(ngModel)]="record.trailer_location" name="trailer_location" required />
+      </div>
+      <div class="field">
+        <label>Destination</label>
+        <input [(ngModel)]="record.destination" name="destination" />
+      </div>
+      <div class="field">
+        <label>Shipment Number</label>
+        <input [(ngModel)]="record.shipment_number" name="shipment_number" />
+      </div>
+      <div class="field">
+        <label>Carrier</label>
+        <input [(ngModel)]="record.carrier" name="carrier" />
+      </div>
+      <div class="field">
+        <label>Current Location</label>
+        <input [(ngModel)]="record.current_location" name="current_location" />
+      </div>
+      <div class="field">
+        <label>Driver Name</label>
+        <input [(ngModel)]="record.driver_name" name="driver_name" />
+      </div>
+      <div class="field">
+        <label>Driver Phone</label>
+        <input [(ngModel)]="record.driver_phone" name="driver_phone" />
+      </div>
+      <div class="field">
+        <label>Mechanic</label>
+        <input [(ngModel)]="record.mechanic" name="mechanic" />
+      </div>
+      <div class="field">
+        <label>Cost ($)</label>
+        <input type="number" [(ngModel)]="record.cost" name="cost" min="0" />
+      </div>
+      <div class="field">
+        <label>Status</label>
+        <select [(ngModel)]="record.status" name="status">
+          <option value="pending">Pending</option>
+          <option value="in-progress">In Progress</option>
+          <option value="completed">Completed</option>
+        </select>
+      </div>
+      <div class="field parts">
+        <label>Parts Used</label>
+        <input [(ngModel)]="record.parts_used" name="parts_used" />
+      </div>
+      <div class="field full">
+        <label>Repair / Maintenance Description *</label>
+        <textarea [(ngModel)]="record.repair_description" name="repair_description" rows="3" required></textarea>
+      </div>
+      <div class="field full">
+        <label>Notes</label>
+        <textarea [(ngModel)]="record.notes" name="notes" rows="2"></textarea>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn secondary" routerLink="/repairs">Cancel</button>
+      <button type="submit" class="btn primary" [disabled]="saving">
+        {{ saving ? 'Saving...' : 'Save Record' }}
+      </button>
+    </div>
+  </form>
+</div>

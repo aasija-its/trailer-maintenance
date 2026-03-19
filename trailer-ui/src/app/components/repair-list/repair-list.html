@@ -1,0 +1,54 @@
+<div class="card">
+  <div class="header-row">
+    <h2>Repair & Maintenance Records</h2>
+    <a routerLink="/repairs/new" class="btn primary">+ New Record</a>
+  </div>
+
+  <div class="search-bar">
+    <input [(ngModel)]="searchTrailer" name="search" placeholder="Search by Trailer #..." (keyup.enter)="search()" />
+    <button class="btn primary" (click)="search()">Search</button>
+    <button class="btn secondary" (click)="searchTrailer=''; loadAll()">Clear</button>
+  </div>
+
+  <div *ngIf="loading" class="info">Loading...</div>
+  <div *ngIf="error" class="alert error">{{ error }}</div>
+
+  <div *ngIf="!loading && records.length === 0 && !error" class="info">No records found.</div>
+
+  <table *ngIf="records.length > 0">
+    <thead>
+      <tr>
+        <th>Trailer #</th>
+        <th>Trailer Location</th>
+        <th>Current Location</th>
+        <th>Destination</th>
+        <th>Shipment #</th>
+        <th>Carrier</th>
+        <th>Driver</th>
+        <th>Phone</th>
+        <th>Description</th>
+        <th>Status</th>
+        <th>Cost</th>
+        <th>Date</th>
+        <th>Export</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let r of records">
+        <td><strong>{{ r.trailer_number }}</strong></td>
+        <td>{{ r.trailer_location }}</td>
+        <td>{{ r.current_location }}</td>
+        <td>{{ r.destination }}</td>
+        <td>{{ r.shipment_number }}</td>
+        <td>{{ r.carrier }}</td>
+        <td>{{ r.driver_name }}</td>
+        <td>{{ r.driver_phone }}</td>
+        <td class="desc">{{ r.repair_description }}</td>
+        <td><span [class]="statusClass(r.status || '')">{{ r.status }}</span></td>
+        <td>${{ r.cost | number:'1.2-2' }}</td>
+        <td>{{ r.repair_date | date:'short' }}</td>
+        <td><button class="btn small" (click)="exportJson(r.trailer_number)">JSON</button></td>
+      </tr>
+    </tbody>
+  </table>
+</div>

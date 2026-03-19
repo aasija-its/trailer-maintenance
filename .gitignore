@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+output/
+.env
+
+# Angular
+trailer-ui/node_modules/
+trailer-ui/dist/
