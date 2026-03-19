@@ -23,7 +23,7 @@ export interface RepairRecord {
 
 @Injectable({ providedIn: 'root' })
 export class RepairService {
-  private api = 'http://localhost:8000';
+  private api = 'https://trailer-api.bravemeadow-8b2b92d6.eastus.azurecontainerapps.io';
 
   constructor(private http: HttpClient) {}
 

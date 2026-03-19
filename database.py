@@ -1,41 +1,32 @@
+import ssl
 from cassandra.cluster import Cluster
 from cassandra.auth import PlainTextAuthProvider
 import config
 
 
 def get_session():
-    cluster = Cluster(config.CASSANDRA_HOSTS, port=config.CASSANDRA_PORT)
+    auth = PlainTextAuthProvider(username=config.CASSANDRA_USERNAME, password=config.CASSANDRA_PASSWORD)
+
+    if config.SSL_ENABLED:
+        ssl_context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+        ssl_context.check_hostname = True
+        ssl_context.verify_mode = ssl.CERT_REQUIRED
+        ssl_context.load_default_certs()
+        cluster = Cluster(
+            config.CASSANDRA_HOSTS,
+            port=config.CASSANDRA_PORT,
+            auth_provider=auth,
+            ssl_context=ssl_context,
+        )
+    else:
+        cluster = Cluster(config.CASSANDRA_HOSTS, port=config.CASSANDRA_PORT, auth_provider=auth)
+
     session = cluster.connect()
     return session
 
 
 def setup_keyspace_and_table(session):
-    session.execute(f"""
-        CREATE KEYSPACE IF NOT EXISTS {config.KEYSPACE}
-        WITH replication = {{'class': 'SimpleStrategy', 'replication_factor': '1'}}
-    """)
     session.set_keyspace(config.KEYSPACE)
-
-    session.execute("""
-        CREATE TABLE IF NOT EXISTS repairs (
-            record_id uuid PRIMARY KEY,
-            trailer_number text,
-            trailer_location text,
-            destination text,
-            shipment_number text,
-            carrier text,
-            current_location text,
-            driver_name text,
-            driver_phone text,
-            repair_description text,
-            parts_used text,
-            mechanic text,
-            cost double,
-            status text,
-            notes text,
-            repair_date timestamp
-        )
-    """)
 
 
 def insert_repair(session, record):
